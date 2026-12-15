@@ -1,192 +1,147 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Betting Tips Pro</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
-    body { background-color: #090d16; color: #ffffff; padding-bottom: 80px; }
-
-    header { padding: 18px 16px 10px; text-align: center; background: #090d16; position: sticky; top: 0; z-index: 50; }
-    header h1 { font-size: 21px; font-weight: 800; color: #f8fafc; letter-spacing: 0.5px; }
-    header p { font-size: 12px; color: #94a3b8; margin-top: 6px; }
-
-    .grid-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; padding: 14px; }
-    .cat-card {
-      border-radius: 16px; padding: 14px 10px; min-height: 118px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      cursor: pointer; box-shadow: 0 6px 15px rgba(0,0,0,0.35);
-    }
-    .cat-card:active { transform: scale(0.95); }
-    .cat-icon { width: 30px; height: 30px; background: rgba(255,255,255,0.22); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; }
-    .cat-title { font-size: 13px; font-weight: 700; margin-top: 10px; line-height: 1.2; }
-    .cat-open { font-size: 11px; opacity: 0.9; margin-top: 6px; font-weight: 600; }
-
-    .c1 { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
-    .c2 { background: linear-gradient(135deg, #059669, #047857); }
-    .c3 { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
-    .c4 { background: linear-gradient(135deg, #0891b2, #0e7490); }
-    .c5 { background: linear-gradient(135deg, #d97706, #b45309); }
-    .c6 { background: linear-gradient(135deg, #db2777, #9d174d); }
-    .c7 { background: linear-gradient(135deg, #4f46e5, #3730a3); }
-    .c8 { background: linear-gradient(135deg, #0d9488, #115e59); }
-    .c9 { background: linear-gradient(135deg, #e11d48, #9f1239); }
-
-    .section-view { display: none; padding: 14px; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .back-btn { background: #1e293b; color: #38bdf8; border: none; padding: 8px 14px; border-radius: 10px; font-weight: bold; cursor: pointer; }
-    .toggle-admin { background: #10b98122; color: #10b981; border: 1px solid #10b981; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
-    .section-header { font-size: 18px; font-weight: 800; margin-bottom: 12px; color: #10b981; }
-
-    .add-box { background: #131b2e; padding: 14px; border-radius: 14px; border: 1px solid #2b3a5c; margin-bottom: 16px; }
-    .add-box h3 { font-size: 14px; color: #38bdf8; margin-bottom: 10px; }
-    .add-box input, .add-box textarea {
-      width: 100%; padding: 10px; margin-bottom: 8px; border-radius: 8px;
-      border: 1px solid #334155; background: #090d16; color: white; font-size: 14px;
-    }
-    .save-btn { width: 100%; padding: 11px; background: #10b981; color: #064e3b; font-weight: 800; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; }
-
-    .match-card { background: #131b2e; border: 1px solid #23304d; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
-    .m-top { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; margin-bottom: 6px; }
-    .m-teams { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
-    .m-pick { background: #10b98120; border: 1px solid #10b981; color: #10b981; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 13px; display: flex; justify-content: space-between; }
-    .m-note { font-size: 12px; color: #cbd5e1; margin-top: 8px; }
-    .del-btn { background: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 6px; font-size: 11px; margin-top: 8px; cursor: pointer; }
-
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #0f1626;
-      border-top: 1px solid #1e293b; display: flex; justify-content: space-around; padding: 10px 0; z-index: 100;
-    }
-    .nav-item { color: #64748b; text-align: center; font-size: 11px; cursor: pointer; flex: 1; }
-    .nav-item.active { color: #10b981; font-weight: bold; }
-    .nav-icon { font-size: 18px; display: block; margin-bottom: 2px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Betting Tips Pro</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#090d16;color:#fff;padding-bottom:75px}
+header{padding:16px;text-align:center;background:#090d16;position:sticky;top:0}
+header h1{font-size:20px;font-weight:800}
+header p{font-size:12px;color:#94a3b8;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px}
+.card{border-radius:15px;padding:13px 10px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.c1{background:linear-gradient(135deg,#2563eb,#1d4ed8)}
+.c2{background:linear-gradient(135deg,#059669,#047857)}
+.c3{background:linear-gradient(135deg,#7c3aed,#5b21b6)}
+.c4{background:linear-gradient(135deg,#0891b2,#0e7490)}
+.c5{background:linear-gradient(135deg,#d97706,#b45309)}
+.c6{background:linear-gradient(135deg,#db2777,#9d174d)}
+.c7{background:linear-gradient(135deg,#4f46e5,#3730a3)}
+.c8{background:linear-gradient(135deg,#0d9488,#115e59)}
+.c9{background:linear-gradient(135deg,#e11d48,#9f1239)}
+.view{display:none;padding:14px}
+.btn{background:#1e293b;color:#38bdf8;border:none;padding:8px 14px;border-radius:8px;font-weight:bold;margin-bottom:12px}
+.box{background:#131b2e;padding:14px;border-radius:12px;border:1px solid #2b3a5c;margin-bottom:14px}
+.box input{width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:1px solid #334155;background:#090d16;color:#fff}
+.save{width:100%;padding:11px;background:#10b981;color:#064e3b;font-weight:800;border:none;border-radius:8px}
+.mcard{background:#131b2e;border:1px solid #23304d;border-radius:12px;padding:12px;margin-bottom:10px}
+.mpick{background:#10b98120;border:1px solid #10b981;color:#10b981;padding:7px 10px;border-radius:8px;font-weight:bold;margin-top:8px}
+.del{background:#ef4444;color:#fff;border:none;padding:4px 8px;border-radius:6px;font-size:11px;margin-top:8px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0f1626;border-top:1px solid #1e293b;display:flex;padding:10px 0}
+.nitem{flex:1;text-align:center;font-size:12px;color:#64748b;cursor:pointer}
+.active{color:#10b981;font-weight:bold}
+</style>
 </head>
 <body>
+<header>
+  <h1>⚽ Betting Tips Pro</h1>
+  <p>Appuie sur une catégorie pour ajouter tes matchs</p>
+</header>
 
-  <header>
-    <h1>⚽ Betting Tips Pro</h1>
-    <p id="subtitle">Clique sur une catégorie pour ajouter ou voir tes matchs</p>
-  </header>
+<div id="home" class="grid">
+  <div class="card c1" data-cat="1X2 Pro"><div>🏆</div><div><b>1X2 Pro</b><br><small>Ouvrir →</small></div></div>
+  <div class="card c2" data-cat="BTTS (GG)"><div>⚽</div><div><b>BTTS (GG)</b><br><small>Ouvrir →</small></div></div>
+  <div class="card c3" data-cat="FT-Draws"><div>⚖️</div><div><b>FT-Draws</b><br><small>Ouvrir →</small></div></div>
+  <div class="card c4" data-cat="HT-FT"><div>⏱️</div><div><b>HT-FT</b><br><small>Ouvrir →</small></div></div>
+  <div class="card c5" data-cat="Over 2.5 / 3.5"><div>📈</div><div><b>Over 2.5 / 3.5</b><br><small>Ouvrir →</small></div></div>
+  <div class="card c6" data-cat="Correct Score"><div>🎯</div><div><b>Correct Score</b><br><small>Ouvrir →</small></div></div>
+  <div class="card c7" data-cat="Double Chance"><div>🛡️</div><div><b>Double Chance</b><br><small>Ouvrir →</small></div></div>
+  <div class="card c8" data-cat="Corners"><div>🚩</div><div><b>Corners</b><br><small>Ouvrir →</small></div></div>
+  <div class="card c9" data-cat="Safe Picks"><div>⚡</div><div><b>Safe Picks</b><br><small>Ouvrir →</small></div></div>
+</div>
 
-  <div id="homeView" class="grid-container">
-    <div class="cat-card c1" onclick="openCategory('1X2 Pro')">
-      <div class="cat-icon">🏆</div>
-      <div><div class="cat-title">1X2 Pro</div><div class="cat-open">Ouvrir →</div></div>
-    </div>
-    <div class="cat-card c2" onclick="openCategory('BTTS (GG)')">
-      <div class="cat-icon">⚽</div>
-      <div><div class="cat-title">BTTS (GG)</div><div class="cat-open">Ouvrir →</div></div>
-    </div>
-    <div class="cat-card c3" onclick="openCategory('FT-Draws')">
-      <div class="cat-icon">⚖️</div>
-      <div><div class="cat-title">FT-Draws</div><div class="cat-open">Ouvrir →</div></div>
-    </div>
-    <div class="cat-card c4" onclick="openCategory('HT-FT')">
-      <div class="cat-icon">⏱️</div>
-      <div><div class="cat-title">HT-FT</div><div class="cat-open">Ouvrir →</div></div>
-    </div>
-    <div class="cat-card c5" onclick="openCategory('Over 2.5 / 3.5')">
-      <div class="cat-icon">📈</div>
-      <div><div class="cat-title">Over 2.5 / 3.5</div><div class="cat-open">Ouvrir →</div></div>
-    </div>
-    <div class="cat-card c6" onclick="openCategory('Correct Score')">
-      <div class="cat-icon">🎯</div>
-      <div><div class="cat-title">Correct Score</div><div class="cat-open">Ouvrir →</div></div>
-    </div>
-    <div class="cat-card c7" onclick="openCategory('Double Chance')">
-      <div class="cat-icon">🛡️</div>
-      <div><div class="cat-title">Double Chance</div><div class="cat-open">Ouvrir →</div></div>
-    </div>
-    <div class="cat-card c8" onclick="openCategory('Corners')">
-      <div class="cat-icon">🚩</div>
-      <div><div class="cat-title">Corners</div><div class="cat-open">Ouvrir →</div></div>
-    </div>
-    <div class="cat-card c9" onclick="openCategory('Safe Picks')">
-      <div class="cat-icon">⚡</div>
-      <div><div class="cat-title">Safe Picks</div><div class="cat-open">Ouvrir →</div></div>
-    </div>
+<div id="catView" class="view">
+  <button class="btn" id="backBtn">← Retour aux menus</button>
+  <h2 id="catTitle" style="color:#10b981;margin-bottom:12px"></h2>
+  <div class="box" id="formBox">
+    <input id="inLeague" placeholder="Compétition & Heure (ex: Premier League 20:00)">
+    <input id="inTeams" placeholder="Match (ex: Arsenal vs Chelsea)">
+    <input id="inPick" placeholder="Ton Pronostic (ex: 1, BTTS Oui, Score 2-1)">
+    <input id="inConf" placeholder="Confiance ou Cote (ex: 85% ou @1.80)">
+    <button class="save" id="saveBtn">➕ Ajouter ce match</button>
   </div>
+  <div id="list"></div>
+</div>
 
-  <div id="categoryView" class="section-view">
-    <div class="top-bar">
-      <button class="back-btn" onclick="showHome()">← Retour</button>
-      <button class="toggle-admin" id="toggleFormBtn" onclick="toggleAddForm()">👁️ Masquer formulaire</button>
-    </div>
-    <div class="section-header" id="catTitleDisplay"></div>
+<div class="nav">
+  <div class="nitem active" id="nHome">🏠 Accueil</div>
+  <div class="nitem" id="nAll">📊 Tous les matchs</div>
+</div>
 
-    <div class="add-box" id="addFormBox">
-      <h3 id="formTitle">➕ Ajouter un match ici</h3>
-      <input type="text" id="inLeague" placeholder="Compétition & Heure (ex: Premier League • 20:00)">
-      <input type="text" id="inTeams" placeholder="Match (ex: Arsenal vs Chelsea)">
-      <input type="text" id="inPick" placeholder="Ton Pronostic (ex: 1, BTTS Oui, Score 2-1...)">
-      <input type="text" id="inConf" placeholder="Cote ou Confiance (ex: @1.85 ou 85%)">
-      <textarea id="inNote" rows="2" placeholder="Analyse (optionnel)"></textarea>
-      <button class="save-btn" onclick="addTip()">Enregistrer le match</button>
-    </div>
+<script>
+var tips = JSON.parse(localStorage.getItem('btp_v3') || '[]');
+var curCat = '1X2 Pro';
 
-    <div id="matchesContainer"></div>
-  </div>
+function showHome() {
+  document.getElementById('home').style.display = 'grid';
+  document.getElementById('catView').style.display = 'none';
+  document.getElementById('nHome').className = 'nitem active';
+  document.getElementById('nAll').className = 'nitem';
+}
 
-  <div id="infoView" class="section-view">
-    <div class="add-box">
-      <h3>ℹ️ À propos de Betting Tips Pro</h3>
-      <p style="font-size:13px; color:#cbd5e1; line-height:1.6;">
-        Application de statistiques et d'analyses football à but purement informatif.
-      </p>
-    </div>
-  </div>
+function openCat(cat) {
+  curCat = cat;
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('catView').style.display = 'block';
+  document.getElementById('catTitle').textContent = cat === 'ALL' ? '📊 Tous les matchs' : '📌 ' + cat;
+  document.getElementById('formBox').style.display = cat === 'ALL' ? 'none' : 'block';
+  document.getElementById('nHome').className = cat === 'ALL' ? 'nitem' : 'nitem active';
+  document.getElementById('nAll').className = cat === 'ALL' ? 'nitem active' : 'nitem';
+  render();
+}
 
-  <div class="bottom-nav">
-    <div class="nav-item active" id="navHome" onclick="showHome()"><span class="nav-icon">🏠</span>Accueil</div>
-    <div class="nav-item" id="navAll" onclick="openCategory('TOUS')"><span class="nav-icon">📊</span>Tous</div>
-    <div class="nav-item" id="navInfo" onclick="showInfo()"><span class="nav-icon">📄</span>Infos</div>
-  </div>
+function render() {
+  var list = document.getElementById('list');
+  list.innerHTML = '';
+  var items = curCat === 'ALL' ? tips : tips.filter(function(x){ return x.cat === curCat; });
+  if (!items.length) {
+    list.innerHTML = '<p style="color:#94a3b8;font-size:13px">Aucun match ici. Ajoute ton premier match au-dessus !</p>';
+    return;
+  }
+  items.forEach(function(m) {
+    var d = document.createElement('div');
+    d.className = 'mcard';
+    d.innerHTML = '<small style="color:#94a3b8">' + m.league + ' • ' + m.cat + '</small><div style="font-weight:bold;font-size:16px;margin-top:4px">' + m.teams + '</div><div class="mpick">🎯 ' + m.pick + ' (' + m.conf + ')</div>';
+    var b = document.createElement('button');
+    b.className = 'del';
+    b.textContent = 'Supprimer';
+    b.onclick = function() {
+      tips = tips.filter(function(x){ return x.id !== m.id; });
+      localStorage.setItem('btp_v3', JSON.stringify(tips));
+      render();
+    };
+    d.appendChild(b);
+    list.appendChild(d);
+  });
+}
 
-  <script>
-    let tips = JSON.parse(localStorage.getItem('btp_tips_v2')) || [];
-    let currentCategory = '1X2 Pro';
-    let showForm = true;
-
-    function saveStorage() {
-      localStorage.setItem('btp_tips_v2', JSON.stringify(tips));
-    }
-
-    function setActiveNav(id) {
-      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-      if (id) document.getElementById(id).classList.add('active');
-    }
-
-    function showHome() {
-      document.getElementById('homeView').style.display = 'grid';
-      document.getElementById('categoryView').style.display = 'none';
-      document.getElementById('infoView').style.display = 'none';
-      setActiveNav('navHome');
-    }
-
-    function showInfo() {
-      document.getElementById('homeView').style.display = 'none';
-      document.getElementById('categoryView').style.display = 'none';
-      document.getElementById('infoView').style.display = 'block';
-      setActiveNav('navInfo');
-    }
-
-    function toggleAddForm() {
-      showForm = !showForm;
-      document.getElementById('addFormBox').style.display = showForm ? 'block' : 'none';
-      document.getElementById('toggleFormBtn').innerText = showForm ? '👁️ Masquer formulaire' : '➕ Ajouter un match';
-    }
-
-    function openCategory(catName) {
-      currentCategory = catName;
-      document.getElementById('homeView').style.display = 'none';
-      document.getElementById('infoView').style.display = 'none';
-      document.getElementById('categoryView').style.display = 'block';
-
-      if (catName === 'TOUS') {
-        document.getElementById('catTitleDisplay').innerText = '📊 Tous mes matchs publiés';
-        document.getElementById('addFormBox').style.display = 'none';
-        document.getElementById('toggleFormBtn').style.display = 'none';
-        setActiveNav('navAll');
-      } else {
+document.querySelectorAll('.card').forEach(function(c) {
+  c.onclick = function() { openCat(c.getAttribute('data-cat')); };
+});
+document.getElementById('backBtn').onclick = showHome;
+document.getElementById('nHome').onclick = showHome;
+document.getElementById('nAll').onclick = function() { openCat('ALL'); };
+document.getElementById('saveBtn').onclick = function() {
+  var t = document.getElementById('inTeams').value.trim();
+  var p = document.getElementById('inPick').value.trim();
+  if (!t || !p) { alert('Remplis le match et le pronostic !'); return; }
+  tips.unshift({
+    id: Date.now(),
+    cat: curCat,
+    league: document.getElementById('inLeague').value.trim() || '⚽ Match du jour',
+    teams: t,
+    pick: p,
+    conf: document.getElementById('inConf').value.trim() || 'Safe'
+  });
+  localStorage.setItem('btp_v3', JSON.stringify(tips));
+  document.getElementById('inLeague').value = '';
+  document.getElementById('inTeams').value = '';
+  document.getElementById('inPick').value = '';
+  document.getElementById('inConf').value = '';
+  render();
+};
+</script>
+</body>
+</html>
