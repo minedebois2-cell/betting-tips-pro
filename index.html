@@ -8,12 +8,10 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
     body { background-color: #090d16; color: #ffffff; padding-bottom: 80px; }
 
-    /* Header */
     header { padding: 18px 16px 10px; text-align: center; background: #090d16; position: sticky; top: 0; z-index: 50; }
     header h1 { font-size: 21px; font-weight: 800; color: #f8fafc; letter-spacing: 0.5px; user-select: none; }
     header p { font-size: 12px; color: #94a3b8; margin-top: 6px; }
 
-    /* Grid 3x3 style */
     .grid-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; padding: 14px; }
     .cat-card {
       border-radius: 16px; padding: 14px 10px; min-height: 118px;
@@ -25,30 +23,27 @@
     .cat-title { font-size: 13px; font-weight: 700; margin-top: 10px; line-height: 1.2; }
     .cat-open { font-size: 11px; opacity: 0.9; margin-top: 6px; display: flex; align-items: center; gap: 4px; font-weight: 600; }
 
-    /* Nouvelles couleurs exclusives */
-    .c1 { background: linear-gradient(135deg, #2563eb, #1d4ed8); } /* Bleu Royal */
-    .c2 { background: linear-gradient(135deg, #059669, #047857); } /* Émeraude */
-    .c3 { background: linear-gradient(135deg, #7c3aed, #5b21b6); } /* Violet Profond */
-    .c4 { background: linear-gradient(135deg, #0891b2, #0e7490); } /* Cyan Océan */
-    .c5 { background: linear-gradient(135deg, #d97706, #b45309); } /* Ambre Or */
-    .c6 { background: linear-gradient(135deg, #db2777, #9d174d); } /* Magenta */
-    .c7 { background: linear-gradient(135deg, #4f46e5, #3730a3); } /* Indigo */
-    .c8 { background: linear-gradient(135deg, #0d9488, #115e59); } /* Turquoise */
-    .c9 { background: linear-gradient(135deg, #e11d48, #9f1239); } /* Rubis */
+    .c1 { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .c2 { background: linear-gradient(135deg, #059669, #047857); }
+    .c3 { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+    .c4 { background: linear-gradient(135deg, #0891b2, #0e7490); }
+    .c5 { background: linear-gradient(135deg, #d97706, #b45309); }
+    .c6 { background: linear-gradient(135deg, #db2777, #9d174d); }
+    .c7 { background: linear-gradient(135deg, #4f46e5, #3730a3); }
+    .c8 { background: linear-gradient(135deg, #0d9488, #115e59); }
+    .c9 { background: linear-gradient(135deg, #e11d48, #9f1239); }
 
-    /* Vue Liste des Matchs d'une catégorie */
     .section-view { display: none; padding: 14px; }
     .back-btn { background: #1e293b; color: #38bdf8; border: none; padding: 8px 14px; border-radius: 10px; font-weight: bold; margin-bottom: 14px; cursor: pointer; }
     .section-header { font-size: 18px; font-weight: 800; margin-bottom: 12px; color: #10b981; }
     
-    .match-card { background: #131b2e; border: 1px solid #23304d; border-radius: 14px; padding: 14px; margin-bottom: 12px; position: relative; }
+    .match-card { background: #131b2e; border: 1px solid #23304d; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
     .m-top { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; margin-bottom: 6px; }
     .m-teams { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
     .m-pick { background: #10b98120; border: 1px solid #10b981; color: #10b981; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 13px; display: flex; justify-content: space-between; }
     .m-note { font-size: 12px; color: #cbd5e1; margin-top: 8px; }
-    .del-btn { background: #ef4444; color: white; border: none; padding: 4px 8px; border-radius: 6px; font-size: 11px; margin-top: 8px; cursor: pointer; }
+    .del-btn { background: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 6px; font-size: 11px; margin-top: 8px; cursor: pointer; }
 
-    /* Panneau Admin */
     .admin-box { background: #131b2e; padding: 16px; border-radius: 16px; border: 1px solid #23304d; }
     .admin-box h2 { font-size: 16px; color: #38bdf8; margin-bottom: 12px; }
     .admin-box input, .admin-box select, .admin-box textarea {
@@ -57,7 +52,6 @@
     }
     .save-btn { width: 100%; padding: 12px; background: #10b981; color: #064e3b; font-weight: 800; border: none; border-radius: 10px; font-size: 15px; cursor: pointer; }
 
-    /* Bottom Navigation */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: #0f1626;
       border-top: 1px solid #1e293b; display: flex; justify-content: space-around; padding: 10px 0; z-index: 100;
@@ -74,7 +68,6 @@
     <p id="subtitle">Choisis une catégorie pour voir les pronostics du jour</p>
   </header>
 
-  <!-- ÉCRAN 1 : GRILLE DES CATÉGORIES -->
   <div id="homeView" class="grid-container">
     <div class="cat-card c1" onclick="openCategory('1X2 Pro')">
       <div class="cat-icon">🏆</div>
@@ -114,14 +107,12 @@
     </div>
   </div>
 
-  <!-- ÉCRAN 2 : LISTE DES PRONOSTICS D'UNE CATÉGORIE -->
   <div id="categoryView" class="section-view">
     <button class="back-btn" onclick="showHome()">← Retour aux catégories</button>
     <div class="section-header" id="catTitleDisplay"></div>
     <div id="matchesContainer"></div>
   </div>
 
-  <!-- ÉCRAN 3 : ESPACE ADMIN (POUR PUBLIER TES PRONOSTICS) -->
   <div id="adminView" class="section-view">
     <div class="admin-box">
       <h2>➕ Publier un nouveau pronostic</h2>
@@ -139,13 +130,12 @@
       <input type="text" id="inLeague" placeholder="Compétition & Heure (ex: Premier League • 20:00)">
       <input type="text" id="inTeams" placeholder="Match (ex: Real Madrid vs Barcelone)">
       <input type="text" id="inPick" placeholder="Ton Pronostic (ex: BTTS Oui ou Score 2-1)">
-      <input type="text" id="inConf" placeholder="Confiance / Cote estimée (ex: 85% ou @1.85)">
+      <input type="text" id="inConf" placeholder="Confiance / Cote (ex: 85% ou @1.85)">
       <textarea id="inNote" rows="2" placeholder="Courte analyse (optionnel)"></textarea>
       <button class="save-btn" onclick="addTip()">Publier le pronostic</button>
     </div>
   </div>
 
-  <!-- ÉCRAN 4 : HISTORIQUE / POLICY -->
   <div id="infoView" class="section-view">
     <div class="admin-box">
       <h2>ℹ️ Règles & Statistiques</h2>
@@ -155,7 +145,6 @@
     </div>
   </div>
 
-  <!-- BARRE DE NAVIGATION INFÉRIEURE -->
   <div class="bottom-nav">
     <div class="nav-item active" id="navHome" onclick="showHome()"><span class="nav-icon">🏠</span>Accueil</div>
     <div class="nav-item" id="navAll" onclick="openCategory('TOUS')"><span class="nav-icon">📊</span>Tous</div>
@@ -168,3 +157,22 @@
       { id: 1, cat: "1X2 Pro", league: "🇬🇧 Premier League • 20:00", teams: "Arsenal vs Chelsea", pick: "Victoire Arsenal (1)", conf: "78%", note: "Arsenal invaincu à domicile sur les 8 derniers matchs." },
       { id: 2, cat: "BTTS (Les 2 marquent)", league: "🇩🇪 Bundesliga • 18:30", teams: "Dortmund vs Leipzig", pick: "BTTS : Oui (GG)", conf: "82%", note: "Les deux équipes marquent dans 80% de leurs duels." },
       { id: 3, cat: "FT-Draws", league: "🇫🇷 Ligue 1 • 21:00", teams: "Nice vs Lille", pick: "Match Nul (X)", conf: "45%", note: "Deux défenses très solides et proches au classement." },
+      { id: 4, cat: "Correct Score", league: "🇪🇸 La Liga • 21:00", teams: "Atlético vs Séville", pick: "Score Exact : 2 - 0", conf: "Probabilité élevée", note: "Atlético encaisse très peu à domicile." }
+    ];
+
+    let tips = JSON.parse(localStorage.getItem('btp_tips')) || defaultTips;
+    let isAdminUnlocked = false;
+    let tapCount = 0;
+
+    function saveStorage() {
+      localStorage.setItem('btp_tips', JSON.stringify(tips));
+    }
+
+    function setActiveNav(id) {
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      if (id) document.getElementById(id).classList.add('active');
+    }
+
+    function hideAll() {
+      document.getElementById('homeView').style.display = 'none';
+      document.getElementById('categoryView').style.display = 'none';
