@@ -9,19 +9,19 @@
     body { background-color: #090d16; color: #ffffff; padding-bottom: 80px; }
 
     header { padding: 18px 16px 10px; text-align: center; background: #090d16; position: sticky; top: 0; z-index: 50; }
-    header h1 { font-size: 21px; font-weight: 800; color: #f8fafc; letter-spacing: 0.5px; user-select: none; }
+    header h1 { font-size: 21px; font-weight: 800; color: #f8fafc; letter-spacing: 0.5px; }
     header p { font-size: 12px; color: #94a3b8; margin-top: 6px; }
 
     .grid-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; padding: 14px; }
     .cat-card {
       border-radius: 16px; padding: 14px 10px; min-height: 118px;
       display: flex; flex-direction: column; justify-content: space-between;
-      cursor: pointer; transition: transform 0.15s; box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+      cursor: pointer; box-shadow: 0 6px 15px rgba(0,0,0,0.35);
     }
     .cat-card:active { transform: scale(0.95); }
     .cat-icon { width: 30px; height: 30px; background: rgba(255,255,255,0.22); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; }
     .cat-title { font-size: 13px; font-weight: 700; margin-top: 10px; line-height: 1.2; }
-    .cat-open { font-size: 11px; opacity: 0.9; margin-top: 6px; display: flex; align-items: center; gap: 4px; font-weight: 600; }
+    .cat-open { font-size: 11px; opacity: 0.9; margin-top: 6px; font-weight: 600; }
 
     .c1 { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
     .c2 { background: linear-gradient(135deg, #059669, #047857); }
@@ -34,23 +34,25 @@
     .c9 { background: linear-gradient(135deg, #e11d48, #9f1239); }
 
     .section-view { display: none; padding: 14px; }
-    .back-btn { background: #1e293b; color: #38bdf8; border: none; padding: 8px 14px; border-radius: 10px; font-weight: bold; margin-bottom: 14px; cursor: pointer; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .back-btn { background: #1e293b; color: #38bdf8; border: none; padding: 8px 14px; border-radius: 10px; font-weight: bold; cursor: pointer; }
+    .toggle-admin { background: #10b98122; color: #10b981; border: 1px solid #10b981; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
     .section-header { font-size: 18px; font-weight: 800; margin-bottom: 12px; color: #10b981; }
-    
+
+    .add-box { background: #131b2e; padding: 14px; border-radius: 14px; border: 1px solid #2b3a5c; margin-bottom: 16px; }
+    .add-box h3 { font-size: 14px; color: #38bdf8; margin-bottom: 10px; }
+    .add-box input, .add-box textarea {
+      width: 100%; padding: 10px; margin-bottom: 8px; border-radius: 8px;
+      border: 1px solid #334155; background: #090d16; color: white; font-size: 14px;
+    }
+    .save-btn { width: 100%; padding: 11px; background: #10b981; color: #064e3b; font-weight: 800; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; }
+
     .match-card { background: #131b2e; border: 1px solid #23304d; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
     .m-top { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; margin-bottom: 6px; }
     .m-teams { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
     .m-pick { background: #10b98120; border: 1px solid #10b981; color: #10b981; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 13px; display: flex; justify-content: space-between; }
     .m-note { font-size: 12px; color: #cbd5e1; margin-top: 8px; }
     .del-btn { background: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 6px; font-size: 11px; margin-top: 8px; cursor: pointer; }
-
-    .admin-box { background: #131b2e; padding: 16px; border-radius: 16px; border: 1px solid #23304d; }
-    .admin-box h2 { font-size: 16px; color: #38bdf8; margin-bottom: 12px; }
-    .admin-box input, .admin-box select, .admin-box textarea {
-      width: 100%; padding: 11px; margin-bottom: 10px; border-radius: 10px;
-      border: 1px solid #334155; background: #090d16; color: white; font-size: 14px;
-    }
-    .save-btn { width: 100%; padding: 12px; background: #10b981; color: #064e3b; font-weight: 800; border: none; border-radius: 10px; font-size: 15px; cursor: pointer; }
 
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: #0f1626;
@@ -64,8 +66,8 @@
 <body>
 
   <header>
-    <h1 onclick="secretTap()">⚽ Betting Tips Pro</h1>
-    <p id="subtitle">Choisis une catégorie pour voir les pronostics du jour</p>
+    <h1>⚽ Betting Tips Pro</h1>
+    <p id="subtitle">Clique sur une catégorie pour ajouter ou voir tes matchs</p>
   </header>
 
   <div id="homeView" class="grid-container">
@@ -73,7 +75,7 @@
       <div class="cat-icon">🏆</div>
       <div><div class="cat-title">1X2 Pro</div><div class="cat-open">Ouvrir →</div></div>
     </div>
-    <div class="cat-card c2" onclick="openCategory('BTTS (Les 2 marquent)')">
+    <div class="cat-card c2" onclick="openCategory('BTTS (GG)')">
       <div class="cat-icon">⚽</div>
       <div><div class="cat-title">BTTS (GG)</div><div class="cat-open">Ouvrir →</div></div>
     </div>
@@ -108,39 +110,30 @@
   </div>
 
   <div id="categoryView" class="section-view">
-    <button class="back-btn" onclick="showHome()">← Retour aux catégories</button>
+    <div class="top-bar">
+      <button class="back-btn" onclick="showHome()">← Retour</button>
+      <button class="toggle-admin" id="toggleFormBtn" onclick="toggleAddForm()">👁️ Masquer formulaire</button>
+    </div>
     <div class="section-header" id="catTitleDisplay"></div>
+
+    <div class="add-box" id="addFormBox">
+      <h3 id="formTitle">➕ Ajouter un match ici</h3>
+      <input type="text" id="inLeague" placeholder="Compétition & Heure (ex: Premier League • 20:00)">
+      <input type="text" id="inTeams" placeholder="Match (ex: Arsenal vs Chelsea)">
+      <input type="text" id="inPick" placeholder="Ton Pronostic (ex: 1, BTTS Oui, Score 2-1...)">
+      <input type="text" id="inConf" placeholder="Cote ou Confiance (ex: @1.85 ou 85%)">
+      <textarea id="inNote" rows="2" placeholder="Analyse (optionnel)"></textarea>
+      <button class="save-btn" onclick="addTip()">Enregistrer le match</button>
+    </div>
+
     <div id="matchesContainer"></div>
   </div>
 
-  <div id="adminView" class="section-view">
-    <div class="admin-box">
-      <h2>➕ Publier un nouveau pronostic</h2>
-      <select id="inCat">
-        <option value="1X2 Pro">1X2 Pro</option>
-        <option value="BTTS (Les 2 marquent)">BTTS (GG)</option>
-        <option value="FT-Draws">FT-Draws</option>
-        <option value="HT-FT">HT-FT</option>
-        <option value="Over 2.5 / 3.5">Over 2.5 / 3.5</option>
-        <option value="Correct Score">Correct Score</option>
-        <option value="Double Chance">Double Chance</option>
-        <option value="Corners">Corners</option>
-        <option value="Safe Picks">Safe Picks</option>
-      </select>
-      <input type="text" id="inLeague" placeholder="Compétition & Heure (ex: Premier League • 20:00)">
-      <input type="text" id="inTeams" placeholder="Match (ex: Real Madrid vs Barcelone)">
-      <input type="text" id="inPick" placeholder="Ton Pronostic (ex: BTTS Oui ou Score 2-1)">
-      <input type="text" id="inConf" placeholder="Confiance / Cote (ex: 85% ou @1.85)">
-      <textarea id="inNote" rows="2" placeholder="Courte analyse (optionnel)"></textarea>
-      <button class="save-btn" onclick="addTip()">Publier le pronostic</button>
-    </div>
-  </div>
-
   <div id="infoView" class="section-view">
-    <div class="admin-box">
-      <h2>ℹ️ Règles & Statistiques</h2>
+    <div class="add-box">
+      <h3>ℹ️ À propos de Betting Tips Pro</h3>
       <p style="font-size:13px; color:#cbd5e1; line-height:1.6;">
-        Betting Tips Pro fournit des analyses statistiques et probabilités sportives à titre purement informatif.
+        Application de statistiques et d'analyses football à but purement informatif.
       </p>
     </div>
   </div>
@@ -149,23 +142,15 @@
     <div class="nav-item active" id="navHome" onclick="showHome()"><span class="nav-icon">🏠</span>Accueil</div>
     <div class="nav-item" id="navAll" onclick="openCategory('TOUS')"><span class="nav-icon">📊</span>Tous</div>
     <div class="nav-item" id="navInfo" onclick="showInfo()"><span class="nav-icon">📄</span>Infos</div>
-    <div class="nav-item" id="navAdmin" onclick="openAdmin()"><span class="nav-icon">🔐</span>Admin</div>
   </div>
 
   <script>
-    const defaultTips = [
-      { id: 1, cat: "1X2 Pro", league: "🇬🇧 Premier League • 20:00", teams: "Arsenal vs Chelsea", pick: "Victoire Arsenal (1)", conf: "78%", note: "Arsenal invaincu à domicile sur les 8 derniers matchs." },
-      { id: 2, cat: "BTTS (Les 2 marquent)", league: "🇩🇪 Bundesliga • 18:30", teams: "Dortmund vs Leipzig", pick: "BTTS : Oui (GG)", conf: "82%", note: "Les deux équipes marquent dans 80% de leurs duels." },
-      { id: 3, cat: "FT-Draws", league: "🇫🇷 Ligue 1 • 21:00", teams: "Nice vs Lille", pick: "Match Nul (X)", conf: "45%", note: "Deux défenses très solides et proches au classement." },
-      { id: 4, cat: "Correct Score", league: "🇪🇸 La Liga • 21:00", teams: "Atlético vs Séville", pick: "Score Exact : 2 - 0", conf: "Probabilité élevée", note: "Atlético encaisse très peu à domicile." }
-    ];
-
-    let tips = JSON.parse(localStorage.getItem('btp_tips')) || defaultTips;
-    let isAdminUnlocked = false;
-    let tapCount = 0;
+    let tips = JSON.parse(localStorage.getItem('btp_tips_v2')) || [];
+    let currentCategory = '1X2 Pro';
+    let showForm = true;
 
     function saveStorage() {
-      localStorage.setItem('btp_tips', JSON.stringify(tips));
+      localStorage.setItem('btp_tips_v2', JSON.stringify(tips));
     }
 
     function setActiveNav(id) {
@@ -173,6 +158,35 @@
       if (id) document.getElementById(id).classList.add('active');
     }
 
-    function hideAll() {
+    function showHome() {
+      document.getElementById('homeView').style.display = 'grid';
+      document.getElementById('categoryView').style.display = 'none';
+      document.getElementById('infoView').style.display = 'none';
+      setActiveNav('navHome');
+    }
+
+    function showInfo() {
       document.getElementById('homeView').style.display = 'none';
       document.getElementById('categoryView').style.display = 'none';
+      document.getElementById('infoView').style.display = 'block';
+      setActiveNav('navInfo');
+    }
+
+    function toggleAddForm() {
+      showForm = !showForm;
+      document.getElementById('addFormBox').style.display = showForm ? 'block' : 'none';
+      document.getElementById('toggleFormBtn').innerText = showForm ? '👁️ Masquer formulaire' : '➕ Ajouter un match';
+    }
+
+    function openCategory(catName) {
+      currentCategory = catName;
+      document.getElementById('homeView').style.display = 'none';
+      document.getElementById('infoView').style.display = 'none';
+      document.getElementById('categoryView').style.display = 'block';
+
+      if (catName === 'TOUS') {
+        document.getElementById('catTitleDisplay').innerText = '📊 Tous mes matchs publiés';
+        document.getElementById('addFormBox').style.display = 'none';
+        document.getElementById('toggleFormBtn').style.display = 'none';
+        setActiveNav('navAll');
+      } else {
