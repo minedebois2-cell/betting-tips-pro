@@ -45,27 +45,26 @@ header p{font-size:12px;color:#94a3b8;margin-top:4px}
   <h1>⚽ Betting Tips Pro <span id="vipStatus"></span></h1>
   <p>Pronostics Gratuits & VIP Exclusifs</p>
 </header>
-
 <div id="home">
-  <div class="vip-banner" id="goVipBanner">
+  <div class="vip-banner" onclick="showVip()">
     <div>👑 Accès VIP Premium<br><small style="font-weight:normal">Débloque les scores exacts & grosses cotes</small></div>
     <span>Voir →</span>
   </div>
   <div class="grid">
-    <div class="card c1" data-cat="1X2 Pro"><div>🏆</div><div><b>1X2 Pro</b><br><small>Ouvrir →</small></div></div>
-    <div class="card c2" data-cat="BTTS (GG)"><div>⚽</div><div><b>BTTS (GG)</b><br><small>Ouvrir →</small></div></div>
-    <div class="card c3" data-cat="FT-Draws"><div>⚖️</div><div><b>FT-Draws</b><br><small>Ouvrir →</small></div></div>
-    <div class="card c4" data-cat="HT-FT"><div>⏱️</div><div><b>HT-FT</b><br><small>Ouvrir →</small></div></div>
-    <div class="card c5" data-cat="Over 2.5 / 3.5"><div>📈</div><div><b>Over 2.5 / 3.5</b><br><small>Ouvrir →</small></div></div>
-    <div class="card c6" data-cat="Correct Score"><div>🎯</div><div><b>Correct Score</b><br><small>Ouvrir →</small></div></div>
-    <div class="card c7" data-cat="Double Chance"><div>🛡️</div><div><b>Double Chance</b><br><small>Ouvrir →</small></div></div>
-    <div class="card c8" data-cat="Corners"><div>🚩</div><div><b>Corners</b><br><small>Ouvrir →</small></div></div>
-    <div class="card c9" data-cat="VIP Exclusif"><div>👑</div><div><b>VIP Exclusif</b><br><small>Ouvrir →</small></div></div>
+    <div class="card c1" onclick="openCat('1X2 Pro')"><div>🏆</div><div><b>1X2 Pro</b><br><small>Ouvrir →</small></div></div>
+    <div class="card c2" onclick="openCat('BTTS (GG)')"><div>⚽</div><div><b>BTTS (GG)</b><br><small>Ouvrir →</small></div></div>
+    <div class="card c3" onclick="openCat('FT-Draws')"><div>⚖️</div><div><b>FT-Draws</b><br><small>Ouvrir →</small></div></div>
+    <div class="card c4" onclick="openCat('HT-FT')"><div>⏱️</div><div><b>HT-FT</b><br><small>Ouvrir →</small></div></div>
+    <div class="card c5" onclick="openCat('Over 2.5 / 3.5')"><div>📈</div><div><b>Over 2.5 / 3.5</b><br><small>Ouvrir →</small></div></div>
+    <div class="card c6" onclick="openCat('Correct Score')"><div>🎯</div><div><b>Correct Score</b><br><small>Ouvrir →</small></div></div>
+    <div class="card c7" onclick="openCat('Double Chance')"><div>🛡️</div><div><b>Double Chance</b><br><small>Ouvrir →</small></div></div>
+    <div class="card c8" onclick="openCat('Corners')"><div>🚩</div><div><b>Corners</b><br><small>Ouvrir →</small></div></div>
+    <div class="card c9" onclick="openCat('VIP Exclusif')"><div>👑</div><div><b>VIP Exclusif</b><br><small>Ouvrir →</small></div></div>
   </div>
 </div>
 
 <div id="catView" class="view">
-  <button class="btn" id="backBtn">← Retour aux menus</button>
+  <button class="btn" onclick="showHome()">← Retour aux menus</button>
   <h2 id="catTitle" style="color:#10b981;margin-bottom:12px"></h2>
   <div class="box" id="formBox">
     <input id="inLeague" placeholder="Compétition & Heure (ex: Premier League 20:00)">
@@ -76,29 +75,29 @@ header p{font-size:12px;color:#94a3b8;margin-top:4px}
       <option value="FREE">🆓 Match Gratuit (visible par tous)</option>
       <option value="VIP">👑 Match VIP (réservé aux abonnés)</option>
     </select>
-    <button class="save" id="saveBtn">➕ Ajouter ce match</button>
+    <button class="save" onclick="addMatch()">➕ Ajouter ce match</button>
   </div>
   <div id="list"></div>
 </div>
 
 <div id="vipView" class="view">
-  <button class="btn" id="backVipBtn">← Retour</button>
+  <button class="btn" onclick="showHome()">← Retour</button>
   <h2 style="color:#f59e0b;margin-bottom:6px">👑 Abonnement VIP</h2>
   <p style="font-size:13px;color:#94a3b8;margin-bottom:14px">Appuie sur une offre pour passer directement à l'achat :</p>
 
-  <div class="plan" data-sku="vip_1_month" data-label="1 Mois - 30 $">
+  <div class="plan" onclick="buyPlan('vip_1_month', '1 Mois - 30 $')">
     <div><b>1 Mois</b><br><small style="color:#94a3b8">Accès VIP 30 jours</small></div>
     <button class="pbtn">30 $</button>
   </div>
-  <div class="plan" data-sku="vip_3_months" data-label="3 Mois - 60 $">
+  <div class="plan" onclick="buyPlan('vip_3_months', '3 Mois - 60 $')">
     <div><b>3 Mois</b><br><small style="color:#10b981">Économisez 30 $</small></div>
     <button class="pbtn">60 $</button>
   </div>
-  <div class="plan plan-best" data-sku="vip_6_months" data-label="6 Mois - 90 $">
+  <div class="plan plan-best" onclick="buyPlan('vip_6_months', '6 Mois - 90 $')">
     <div><b>🔥 6 Mois</b><br><small style="color:#f59e0b">Offre Populaire</small></div>
     <button class="pbtn">90 $</button>
   </div>
-  <div class="plan" data-sku="vip_1_year" data-label="1 An - 100 $">
+  <div class="plan" onclick="buyPlan('vip_1_year', '1 An - 100 $')">
     <div><b>💎 1 An</b><br><small style="color:#38bdf8">Meilleur Tarif</small></div>
     <button class="pbtn">100 $</button>
   </div>
@@ -106,46 +105,12 @@ header p{font-size:12px;color:#94a3b8;margin-top:4px}
   <div class="box" style="margin-top:14px">
     <small style="color:#94a3b8">Code d'activation manuel :</small>
     <input id="vipCode" placeholder="Code VIP (ex: VIP2026)" style="margin-top:6px">
-    <button class="save" id="actCodeBtn">Activer</button>
+    <button class="save" onclick="checkCode()">Activer</button>
   </div>
 </div>
 
 <div class="nav">
-  <div class="nitem active" id="nHome">🏠 Accueil</div>
-  <div class="nitem" id="nAll">📊 Tous</div>
-  <div class="nitem" id="nVip">👑 VIP</div>
+  <div class="nitem active" id="nHome" onclick="showHome()">🏠 Accueil</div>
+  <div class="nitem" id="nAll" onclick="openCat('ALL')">📊 Tous</div>
+  <div class="nitem" id="nVip" onclick="showVip()">👑 VIP</div>
 </div>
-
-<script>
-var tips=JSON.parse(localStorage.getItem('btp_v5')||'[]'),isVip=localStorage.getItem('btp_vip')==='1',curCat='1X2 Pro';
-function updVip(){document.getElementById('vipStatus').innerHTML=isVip?'<span class="vip-badge">VIP ACTIF</span>':'';}
-function setNav(id){['nHome','nAll','nVip'].forEach(function(x){document.getElementById(x).className=x===id?'nitem active':'nitem';});}
-function showHome(){document.getElementById('home').style.display='block';document.getElementById('catView').style.display='none';document.getElementById('vipView').style.display='none';setNav('nHome');}
-function showVip(){document.getElementById('home').style.display='none';document.getElementById('catView').style.display='none';document.getElementById('vipView').style.display='block';setNav('nVip');}
-function openCat(c){curCat=c;document.getElementById('home').style.display='none';document.getElementById('vipView').style.display='none';document.getElementById('catView').style.display='block';document.getElementById('catTitle').textContent=c==='ALL'?'📊 Tous les matchs':'📌 '+c;document.getElementById('formBox').style.display=c==='ALL'?'none':'block';setNav(c==='ALL'?'nAll':'nHome');render();}
-function render(){
-  var l=document.getElementById('list');l.innerHTML='';
-  var it=curCat==='ALL'?tips:tips.filter(function(x){return x.cat===curCat;});
-  if(!it.length){l.innerHTML='<p style="color:#94a3b8;font-size:13px">Aucun match ici. Ajoute ton match ci-dessus !</p>';return;}
-  it.forEach(function(m){
-    var d=document.createElement('div');d.className='mcard';
-    d.innerHTML='<small style="color:#94a3b8">'+m.league+' • '+m.cat+'</small>'+(m.type==='VIP'?' <span class="vip-badge">VIP</span>':'')+'<div style="font-weight:bold;font-size:16px;margin-top:4px">'+m.teams+'</div>';
-    var p=document.createElement('div');
-    if(m.type==='VIP'&&!isVip){p.className='locked';p.textContent='🔒 Pronostic VIP — Appuie pour acheter l\'accès';p.onclick=showVip;}
-    else{p.className='mpick';p.textContent='🎯 '+m.pick+' ('+m.conf+')';}
-    d.appendChild(p);
-    var b=document.createElement('button');b.className='del';b.textContent='Supprimer';
-    b.onclick=function(){tips=tips.filter(function(x){return x.id!==m.id;});localStorage.setItem('btp_v5',JSON.stringify(tips));render();};
-    d.appendChild(b);l.appendChild(d);
-  });
-}
-async function buyPlan(sku,label){
-  if('getDigitalGoodsService' in window){
-    try{
-      var srv=await window.getDigitalGoodsService('https://google.com');
-      var det=await srv.getDetails([sku]);
-      if(det.length){
-        var req=new PaymentRequest([{supportedMethods:'https://google.com:{sku:sku}}]);
-        var res=await req.show();await res.complete('success');
-        isVip=true;localStorage.setItem('btp_vip','1');updVip();alert('🎉 Paiement validé ! Accès VIP activé.');showHome();return;
-      }
