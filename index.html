@@ -3,157 +3,168 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Betting Tips Pro - AI Football Stats</title>
+  <title>Betting Tips Pro</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
-    body { background-color: #0b0f19; color: #ffffff; padding-bottom: 70px; }
-    
+    body { background-color: #090d16; color: #ffffff; padding-bottom: 80px; }
+
     /* Header */
-    header { background: linear-gradient(135deg, #111827, #1e293b); padding: 18px 16px; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-    header h1 { font-size: 20px; font-weight: 800; color: #10b981; letter-spacing: 0.5px; }
-    header span { font-size: 11px; background: #10b98122; color: #10b981; padding: 4px 8px; border-radius: 12px; font-weight: bold; }
+    header { padding: 18px 16px 10px; text-align: center; background: #090d16; position: sticky; top: 0; z-index: 50; }
+    header h1 { font-size: 21px; font-weight: 800; color: #f8fafc; letter-spacing: 0.5px; user-select: none; }
+    header p { font-size: 12px; color: #94a3b8; margin-top: 6px; }
 
-    /* AI Analyzer Box */
-    .ai-box { background: #1e293b; margin: 16px; padding: 16px; border-radius: 14px; border: 1px solid #334155; }
-    .ai-box h2 { font-size: 15px; margin-bottom: 10px; color: #38bdf8; display: flex; align-items: center; gap: 6px; }
-    .inputs { display: flex; gap: 8px; margin-bottom: 10px; }
-    .inputs input { width: 50%; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 14px; }
-    .btn-ai { width: 100%; padding: 11px; background: #10b981; color: #064e3b; font-weight: bold; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; }
-    .btn-ai:active { opacity: 0.85; }
-    #ai-result { margin-top: 12px; padding: 12px; background: #0f172a; border-radius: 8px; font-size: 13px; line-height: 1.5; display: none; border-left: 3px solid #38bdf8; }
+    /* Grid 3x3 style */
+    .grid-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; padding: 14px; }
+    .cat-card {
+      border-radius: 16px; padding: 14px 10px; min-height: 118px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; transition: transform 0.15s; box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+    }
+    .cat-card:active { transform: scale(0.95); }
+    .cat-icon { width: 30px; height: 30px; background: rgba(255,255,255,0.22); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+    .cat-title { font-size: 13px; font-weight: 700; margin-top: 10px; line-height: 1.2; }
+    .cat-open { font-size: 11px; opacity: 0.9; margin-top: 6px; display: flex; align-items: center; gap: 4px; font-weight: 600; }
 
-    /* Filters */
-    .filters { display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 12px; scrollbar-width: none; }
-    .filters::-webkit-scrollbar { display: none; }
-    .filter-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 7px 14px; border-radius: 20px; font-size: 12px; white-space: nowrap; cursor: pointer; }
-    .filter-btn.active { background: #10b981; color: #064e3b; font-weight: bold; border-color: #10b981; }
+    /* Nouvelles couleurs exclusives */
+    .c1 { background: linear-gradient(135deg, #2563eb, #1d4ed8); } /* Bleu Royal */
+    .c2 { background: linear-gradient(135deg, #059669, #047857); } /* Émeraude */
+    .c3 { background: linear-gradient(135deg, #7c3aed, #5b21b6); } /* Violet Profond */
+    .c4 { background: linear-gradient(135deg, #0891b2, #0e7490); } /* Cyan Océan */
+    .c5 { background: linear-gradient(135deg, #d97706, #b45309); } /* Ambre Or */
+    .c6 { background: linear-gradient(135deg, #db2777, #9d174d); } /* Magenta */
+    .c7 { background: linear-gradient(135deg, #4f46e5, #3730a3); } /* Indigo */
+    .c8 { background: linear-gradient(135deg, #0d9488, #115e59); } /* Turquoise */
+    .c9 { background: linear-gradient(135deg, #e11d48, #9f1239); } /* Rubis */
 
-    /* Match Cards */
-    .match-list { padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
-    .card { background: #161e2e; border-radius: 14px; padding: 14px; border: 1px solid #263147; }
-    .card-top { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; margin-bottom: 8px; }
-    .teams { font-size: 16px; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-    .options-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
-    .opt { background: #0f172a; padding: 8px 6px; border-radius: 8px; text-align: center; border: 1px solid #1e293b; }
-    .opt-label { font-size: 10px; color: #94a3b8; display: block; }
-    .opt-val { font-size: 13px; font-weight: bold; color: #f8fafc; }
-    .highlight { border-color: #10b981; background: #10b98115; }
-    .highlight .opt-val { color: #10b981; }
-    .ai-note { font-size: 12px; color: #cbd5e1; background: #0f172a; padding: 8px 10px; border-radius: 8px; }
+    /* Vue Liste des Matchs d'une catégorie */
+    .section-view { display: none; padding: 14px; }
+    .back-btn { background: #1e293b; color: #38bdf8; border: none; padding: 8px 14px; border-radius: 10px; font-weight: bold; margin-bottom: 14px; cursor: pointer; }
+    .section-header { font-size: 18px; font-weight: 800; margin-bottom: 12px; color: #10b981; }
+    
+    .match-card { background: #131b2e; border: 1px solid #23304d; border-radius: 14px; padding: 14px; margin-bottom: 12px; position: relative; }
+    .m-top { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; margin-bottom: 6px; }
+    .m-teams { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+    .m-pick { background: #10b98120; border: 1px solid #10b981; color: #10b981; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 13px; display: flex; justify-content: space-between; }
+    .m-note { font-size: 12px; color: #cbd5e1; margin-top: 8px; }
+    .del-btn { background: #ef4444; color: white; border: none; padding: 4px 8px; border-radius: 6px; font-size: 11px; margin-top: 8px; cursor: pointer; }
+
+    /* Panneau Admin */
+    .admin-box { background: #131b2e; padding: 16px; border-radius: 16px; border: 1px solid #23304d; }
+    .admin-box h2 { font-size: 16px; color: #38bdf8; margin-bottom: 12px; }
+    .admin-box input, .admin-box select, .admin-box textarea {
+      width: 100%; padding: 11px; margin-bottom: 10px; border-radius: 10px;
+      border: 1px solid #334155; background: #090d16; color: white; font-size: 14px;
+    }
+    .save-btn { width: 100%; padding: 12px; background: #10b981; color: #064e3b; font-weight: 800; border: none; border-radius: 10px; font-size: 15px; cursor: pointer; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #0f1626;
+      border-top: 1px solid #1e293b; display: flex; justify-content: space-around; padding: 10px 0; z-index: 100;
+    }
+    .nav-item { color: #64748b; text-align: center; font-size: 11px; cursor: pointer; flex: 1; }
+    .nav-item.active { color: #10b981; font-weight: bold; }
+    .nav-icon { font-size: 18px; display: block; margin-bottom: 2px; }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>⚽ Betting Tips Pro</h1>
-    <span>AI POWERED</span>
+    <h1 onclick="secretTap()">⚽ Betting Tips Pro</h1>
+    <p id="subtitle">Choisis une catégorie pour voir les pronostics du jour</p>
   </header>
 
-  <!-- Analyseur IA -->
-  <div class="ai-box">
-    <h2>🤖 Analyseur de Match IA</h2>
-    <div class="inputs">
-      <input type="text" id="teamA" placeholder="Équipe Domicile (ex: Arsenal)">
-      <input type="text" id="teamB" placeholder="Équipe Extérieur (ex: Chelsea)">
+  <!-- ÉCRAN 1 : GRILLE DES CATÉGORIES -->
+  <div id="homeView" class="grid-container">
+    <div class="cat-card c1" onclick="openCategory('1X2 Pro')">
+      <div class="cat-icon">🏆</div>
+      <div><div class="cat-title">1X2 Pro</div><div class="cat-open">Ouvrir →</div></div>
     </div>
-    <button class="btn-ai" onclick="analyzeMatch()">Générer Pronostic IA</button>
-    <div id="ai-result"></div>
+    <div class="cat-card c2" onclick="openCategory('BTTS (Les 2 marquent)')">
+      <div class="cat-icon">⚽</div>
+      <div><div class="cat-title">BTTS (GG)</div><div class="cat-open">Ouvrir →</div></div>
+    </div>
+    <div class="cat-card c3" onclick="openCategory('FT-Draws')">
+      <div class="cat-icon">⚖️</div>
+      <div><div class="cat-title">FT-Draws</div><div class="cat-open">Ouvrir →</div></div>
+    </div>
+    <div class="cat-card c4" onclick="openCategory('HT-FT')">
+      <div class="cat-icon">⏱️</div>
+      <div><div class="cat-title">HT-FT</div><div class="cat-open">Ouvrir →</div></div>
+    </div>
+    <div class="cat-card c5" onclick="openCategory('Over 2.5 / 3.5')">
+      <div class="cat-icon">📈</div>
+      <div><div class="cat-title">Over 2.5 / 3.5</div><div class="cat-open">Ouvrir →</div></div>
+    </div>
+    <div class="cat-card c6" onclick="openCategory('Correct Score')">
+      <div class="cat-icon">🎯</div>
+      <div><div class="cat-title">Correct Score</div><div class="cat-open">Ouvrir →</div></div>
+    </div>
+    <div class="cat-card c7" onclick="openCategory('Double Chance')">
+      <div class="cat-icon">🛡️</div>
+      <div><div class="cat-title">Double Chance</div><div class="cat-open">Ouvrir →</div></div>
+    </div>
+    <div class="cat-card c8" onclick="openCategory('Corners')">
+      <div class="cat-icon">🚩</div>
+      <div><div class="cat-title">Corners</div><div class="cat-open">Ouvrir →</div></div>
+    </div>
+    <div class="cat-card c9" onclick="openCategory('Safe Picks')">
+      <div class="cat-icon">⚡</div>
+      <div><div class="cat-title">Safe Picks</div><div class="cat-open">Ouvrir →</div></div>
+    </div>
   </div>
 
-  <!-- Filtres -->
-  <div class="filters">
-    <button class="filter-btn active" onclick="filterMatches('ALL', this)">Tous les matchs</button>
-    <button class="filter-btn" onclick="filterMatches('1X2', this)">1X2</button>
-    <button class="filter-btn" onclick="filterMatches('BTTS', this)">BTTS (Les 2 marquent)</button>
-    <button class="filter-btn" onclick="filterMatches('DRAW', this)">Match Nul (X)</button>
-    <button class="filter-btn" onclick="filterMatches('OVER', this)">Over 2.5</button>
+  <!-- ÉCRAN 2 : LISTE DES PRONOSTICS D'UNE CATÉGORIE -->
+  <div id="categoryView" class="section-view">
+    <button class="back-btn" onclick="showHome()">← Retour aux catégories</button>
+    <div class="section-header" id="catTitleDisplay"></div>
+    <div id="matchesContainer"></div>
   </div>
 
-  <!-- Liste des pronostics -->
-  <div class="match-list" id="matchList"></div>
+  <!-- ÉCRAN 3 : ESPACE ADMIN (POUR PUBLIER TES PRONOSTICS) -->
+  <div id="adminView" class="section-view">
+    <div class="admin-box">
+      <h2>➕ Publier un nouveau pronostic</h2>
+      <select id="inCat">
+        <option value="1X2 Pro">1X2 Pro</option>
+        <option value="BTTS (Les 2 marquent)">BTTS (GG)</option>
+        <option value="FT-Draws">FT-Draws</option>
+        <option value="HT-FT">HT-FT</option>
+        <option value="Over 2.5 / 3.5">Over 2.5 / 3.5</option>
+        <option value="Correct Score">Correct Score</option>
+        <option value="Double Chance">Double Chance</option>
+        <option value="Corners">Corners</option>
+        <option value="Safe Picks">Safe Picks</option>
+      </select>
+      <input type="text" id="inLeague" placeholder="Compétition & Heure (ex: Premier League • 20:00)">
+      <input type="text" id="inTeams" placeholder="Match (ex: Real Madrid vs Barcelone)">
+      <input type="text" id="inPick" placeholder="Ton Pronostic (ex: BTTS Oui ou Score 2-1)">
+      <input type="text" id="inConf" placeholder="Confiance / Cote estimée (ex: 85% ou @1.85)">
+      <textarea id="inNote" rows="2" placeholder="Courte analyse (optionnel)"></textarea>
+      <button class="save-btn" onclick="addTip()">Publier le pronostic</button>
+    </div>
+  </div>
+
+  <!-- ÉCRAN 4 : HISTORIQUE / POLICY -->
+  <div id="infoView" class="section-view">
+    <div class="admin-box">
+      <h2>ℹ️ Règles & Statistiques</h2>
+      <p style="font-size:13px; color:#cbd5e1; line-height:1.6;">
+        Betting Tips Pro fournit des analyses statistiques et probabilités sportives à titre purement informatif.
+      </p>
+    </div>
+  </div>
+
+  <!-- BARRE DE NAVIGATION INFÉRIEURE -->
+  <div class="bottom-nav">
+    <div class="nav-item active" id="navHome" onclick="showHome()"><span class="nav-icon">🏠</span>Accueil</div>
+    <div class="nav-item" id="navAll" onclick="openCategory('TOUS')"><span class="nav-icon">📊</span>Tous</div>
+    <div class="nav-item" id="navInfo" onclick="showInfo()"><span class="nav-icon">📄</span>Infos</div>
+    <div class="nav-item" id="navAdmin" onclick="openAdmin()"><span class="nav-icon">🔐</span>Admin</div>
+  </div>
 
   <script>
-    const matches = [
-      {
-        league: "🇬🇧 Premier League • 20:00",
-        home: "Arsenal", away: "Liverpool",
-        category: ["1X2", "BTTS", "OVER"],
-        pick1x2: "1 (48%)", btts: "Oui (74%)", over25: "Over 2.5 (68%)",
-        drawProb: "27%", exactScore: "2 - 1",
-        tip: "Confiance IA : BTTS Oui — Les deux attaques marquent dans 85% de leurs derniers matchs."
-      },
-      {
-        league: "🇪🇸 La Liga • 21:00",
-        home: "Real Sociedad", away: "Real Betis",
-        category: ["DRAW"],
-        pick1x2: "X (42%)", btts: "Non (55%)", over25: "Under 2.5 (64%)",
-        drawProb: "42%", exactScore: "1 - 1",
-        tip: "Confiance IA : Match Nul (X) — Équipes très proches au classement avec défenses solides."
-      },
-      {
-        league: "🇮🇹 Serie A • 18:30",
-        home: "Inter Milan", away: "Atalanta",
-        category: ["1X2", "OVER", "BTTS"],
-        pick1x2: "1 (56%)", btts: "Oui (69%)", over25: "Over 2.5 (76%)",
-        drawProb: "23%", exactScore: "3 - 1",
-        tip: "Confiance IA : +2.5 Buts — Moyenne de 3.4 buts lors de leurs 5 dernières confrontations."
-      }
-    ];
-
-    function renderMatches(filter = 'ALL') {
-      const list = document.getElementById('matchList');
-      list.innerHTML = '';
-      const filtered = filter === 'ALL' ? matches : matches.filter(m => m.category.includes(filter));
-
-      filtered.forEach(m => {
-        list.innerHTML += `
-          <div class="card">
-            <div class="card-top"><span>${m.league}</span><span>Score IA: ${m.exactScore}</span></div>
-            <div class="teams"><span>${m.home} vs ${m.away}</span></div>
-            <div class="options-grid">
-              <div class="opt ${m.category.includes('1X2') || m.category.includes('DRAW') ? 'highlight' : ''}">
-                <span class="opt-label">1X2</span><span class="opt-val">${m.pick1x2}</span>
-              </div>
-              <div class="opt ${m.category.includes('BTTS') ? 'highlight' : ''}">
-                <span class="opt-label">BTTS</span><span class="opt-val">${m.btts}</span>
-              </div>
-              <div class="opt ${m.category.includes('OVER') ? 'highlight' : ''}">
-                <span class="opt-label">Buts</span><span class="opt-val">${m.over25}</span>
-              </div>
-            </div>
-            <div class="ai-note">💡 ${m.tip}</div>
-          </div>
-        `;
-      });
-    }
-
-    function filterMatches(cat, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderMatches(cat);
-    }
-
-    function analyzeMatch() {
-      const tA = document.getElementById('teamA').value.trim();
-      const tB = document.getElementById('teamB').value.trim();
-      const resBox = document.getElementById('ai-result');
-      if (!tA || !tB) { alert("Entre les deux équipes !"); return; }
-
-      resBox.style.display = 'block';
-      resBox.innerHTML = `⏳ Analyse IA en cours pour <b>${tA} vs ${tB}</b>...`;
-
-      setTimeout(() => {
-        resBox.innerHTML = `
-          <strong>📊 Résultat IA : ${tA} vs ${tB}</strong><br>
-          • <b>1X2 :</b> 1X (Double Chance - 72%)<br>
-          • <b>BTTS :</b> Oui (65%) | <b>Nul (X) :</b> 29%<br>
-          • <b>Over/Under :</b> Over 1.5 (81%) / Over 2.5 (58%)<br>
-          • <b>Score exact estimé :</b> 2 - 1
-        `;
-      }, 700);
-    }
-
-    renderMatches();
-  </script>
-</body>
-</html>
+    const defaultTips = [
+      { id: 1, cat: "1X2 Pro", league: "🇬🇧 Premier League • 20:00", teams: "Arsenal vs Chelsea", pick: "Victoire Arsenal (1)", conf: "78%", note: "Arsenal invaincu à domicile sur les 8 derniers matchs." },
+      { id: 2, cat: "BTTS (Les 2 marquent)", league: "🇩🇪 Bundesliga • 18:30", teams: "Dortmund vs Leipzig", pick: "BTTS : Oui (GG)", conf: "82%", note: "Les deux équipes marquent dans 80% de leurs duels." },
+      { id: 3, cat: "FT-Draws", league: "🇫🇷 Ligue 1 • 21:00", teams: "Nice vs Lille", pick: "Match Nul (X)", conf: "45%", note: "Deux défenses très solides et proches au classement." },
