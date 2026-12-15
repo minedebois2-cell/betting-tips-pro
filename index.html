@@ -7,12 +7,12 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
 body{background:#090d16;color:#fff;padding-bottom:75px}
-header{padding:16px;text-align:center;background:#090d16;position:sticky;top:0;z-index:10;border-bottom:1px solid #1e293b}
+header{padding:15px;text-align:center;background:#090d16;position:sticky;top:0;z-index:10;border-bottom:1px solid #1e293b}
 header h1{font-size:20px;font-weight:800}
 header p{font-size:12px;color:#94a3b8;margin-top:4px}
-.vip-badge{background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;font-size:11px;font-weight:800;padding:3px 8px;border-radius:10px;margin-left:6px}
+.vip-badge{background:#f59e0b;color:#000;font-size:11px;font-weight:800;padding:3px 8px;border-radius:10px;margin-left:6px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px}
-.card{border-radius:15px;padding:13px 10px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.card{border-radius:15px;padding:13px 10px;min-height:108px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
 .c1{background:linear-gradient(135deg,#2563eb,#1d4ed8)}
 .c2{background:linear-gradient(135deg,#059669,#047857)}
 .c3{background:linear-gradient(135deg,#7c3aed,#5b21b6)}
@@ -32,9 +32,9 @@ header p{font-size:12px;color:#94a3b8;margin-top:4px}
 .mpick{background:#10b98120;border:1px solid #10b981;color:#10b981;padding:7px 10px;border-radius:8px;font-weight:bold;margin-top:8px}
 .locked{background:#f59e0b20;border:1px solid #f59e0b;color:#fbbf24;padding:8px 10px;border-radius:8px;font-weight:bold;margin-top:8px;text-align:center;cursor:pointer}
 .del{background:#ef4444;color:#fff;border:none;padding:4px 8px;border-radius:6px;font-size:11px;margin-top:8px}
-.plan-card{background:#131b2e;border:2px solid #334155;border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.plan{background:#131b2e;border:2px solid #334155;border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
 .plan-best{border-color:#f59e0b;background:#f59e0b15}
-.plan-btn{background:#f59e0b;color:#000;border:none;padding:8px 14px;border-radius:8px;font-weight:800}
+.pbtn{background:#f59e0b;color:#000;border:none;padding:9px 14px;border-radius:8px;font-weight:800;font-size:14px}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#0f1626;border-top:1px solid #1e293b;display:flex;padding:10px 0}
 .nitem{flex:1;text-align:center;font-size:12px;color:#64748b;cursor:pointer}
 .active{color:#10b981;font-weight:bold}
@@ -83,30 +83,30 @@ header p{font-size:12px;color:#94a3b8;margin-top:4px}
 
 <div id="vipView" class="view">
   <button class="btn" id="backVipBtn">← Retour</button>
-  <h2 style="color:#f59e0b;margin-bottom:6px">👑 Devenir Membre VIP</h2>
-  <p style="font-size:13px;color:#94a3b8;margin-bottom:14px">Choisis ton abonnement pour débloquer tous les pronostics VIP :</p>
+  <h2 style="color:#f59e0b;margin-bottom:6px">👑 Abonnement VIP</h2>
+  <p style="font-size:13px;color:#94a3b8;margin-bottom:14px">Appuie sur une offre pour passer directement à l'achat :</p>
 
-  <div class="plan-card" data-plan="1 Mois">
-    <div><b>Abonnement 1 Mois</b><br><small style="color:#94a3b8">Accès complet 30 jours</small></div>
-    <button class="plan-btn">5 000 FCFA</button>
+  <div class="plan" data-sku="vip_1_month" data-label="1 Mois - 30 $">
+    <div><b>1 Mois</b><br><small style="color:#94a3b8">Accès VIP 30 jours</small></div>
+    <button class="pbtn">30 $</button>
   </div>
-  <div class="plan-card" data-plan="3 Mois">
-    <div><b>Abonnement 3 Mois</b><br><small style="color:#10b981">Économisez 20%</small></div>
-    <button class="plan-btn">12 000 FCFA</button>
+  <div class="plan" data-sku="vip_3_months" data-label="3 Mois - 60 $">
+    <div><b>3 Mois</b><br><small style="color:#10b981">Économisez 30 $</small></div>
+    <button class="pbtn">60 $</button>
   </div>
-  <div class="plan-card plan-best" data-plan="6 Mois">
-    <div><b>🔥 Abonnement 6 Mois</b><br><small style="color:#f59e0b">Le plus populaire (-33%)</small></div>
-    <button class="plan-btn">20 000 FCFA</button>
+  <div class="plan plan-best" data-sku="vip_6_months" data-label="6 Mois - 90 $">
+    <div><b>🔥 6 Mois</b><br><small style="color:#f59e0b">Offre Populaire</small></div>
+    <button class="pbtn">90 $</button>
   </div>
-  <div class="plan-card" data-plan="1 An">
-    <div><b>💎 Abonnement 1 An</b><br><small style="color:#38bdf8">Meilleure offre (-45%)</small></div>
-    <button class="plan-btn">32 000 FCFA</button>
+  <div class="plan" data-sku="vip_1_year" data-label="1 An - 100 $">
+    <div><b>💎 1 An</b><br><small style="color:#38bdf8">Meilleur Tarif</small></div>
+    <button class="pbtn">100 $</button>
   </div>
 
   <div class="box" style="margin-top:14px">
-    <small style="color:#94a3b8">Déjà un code d'activation VIP ?</small>
-    <input id="vipCode" placeholder="Entrez votre code (ex: VIP2026)" style="margin-top:6px">
-    <button class="save" id="actCodeBtn">Activer mon accès VIP</button>
+    <small style="color:#94a3b8">Code d'activation manuel :</small>
+    <input id="vipCode" placeholder="Code VIP (ex: VIP2026)" style="margin-top:6px">
+    <button class="save" id="actCodeBtn">Activer</button>
   </div>
 </div>
 
@@ -117,78 +117,35 @@ header p{font-size:12px;color:#94a3b8;margin-top:4px}
 </div>
 
 <script>
-var tips = JSON.parse(localStorage.getItem('btp_v4') || '[]');
-var isVip = localStorage.getItem('btp_is_vip') === 'true';
-var curCat = '1X2 Pro';
-
-function updateVipBadge() {
-  document.getElementById('vipStatus').innerHTML = isVip ? '<span class="vip-badge">VIP ACTIF</span>' : '';
-}
-
-function showHome() {
-  document.getElementById('home').style.display = 'block';
-  document.getElementById('catView').style.display = 'none';
-  document.getElementById('vipView').style.display = 'none';
-  setNav('nHome');
-}
-
-function showVip() {
-  document.getElementById('home').style.display = 'none';
-  document.getElementById('catView').style.display = 'none';
-  document.getElementById('vipView').style.display = 'block';
-  setNav('nVip');
-}
-
-function setNav(id) {
-  ['nHome','nAll','nVip'].forEach(function(x){ document.getElementById(x).className = x === id ? 'nitem active' : 'nitem'; });
-}
-
-function openCat(cat) {
-  curCat = cat;
-  document.getElementById('home').style.display = 'none';
-  document.getElementById('vipView').style.display = 'none';
-  document.getElementById('catView').style.display = 'block';
-  document.getElementById('catTitle').textContent = cat === 'ALL' ? '📊 Tous les matchs' : '📌 ' + cat;
-  document.getElementById('formBox').style.display = cat === 'ALL' ? 'none' : 'block';
-  setNav(cat === 'ALL' ? 'nAll' : 'nHome');
-  render();
-}
-
-function render() {
-  var list = document.getElementById('list');
-  list.innerHTML = '';
-  var items = curCat === 'ALL' ? tips : tips.filter(function(x){ return x.cat === curCat; });
-  if (!items.length) {
-    list.innerHTML = '<p style="color:#94a3b8;font-size:13px">Aucun match ici. Ajoute ton premier match au-dessus !</p>';
-    return;
-  }
-  items.forEach(function(m) {
-    var d = document.createElement('div');
-    d.className = 'mcard';
-    var badge = m.type === 'VIP' ? ' <span class="vip-badge">VIP</span>' : '';
-    d.innerHTML = '<small style="color:#94a3b8">' + m.league + ' • ' + m.cat + '</small>' + badge + '<div style="font-weight:bold;font-size:16px;margin-top:4px">' + m.teams + '</div>';
-    
-    var pBox = document.createElement('div');
-    if (m.type === 'VIP' && !isVip) {
-      pBox.className = 'locked';
-      pBox.textContent = '🔒 Pronostic VIP verrouillé — Appuie pour débloquer';
-      pBox.onclick = showVip;
-    } else {
-      pBox.className = 'mpick';
-      pBox.textContent = '🎯 ' + m.pick + ' (' + m.conf + ')';
-    }
-    d.appendChild(pBox);
-
-    var b = document.createElement('button');
-    b.className = 'del';
-    b.textContent = 'Supprimer';
-    b.onclick = function() {
-      tips = tips.filter(function(x){ return x.id !== m.id; });
-      localStorage.setItem('btp_v4', JSON.stringify(tips));
-      render();
-    };
-    d.appendChild(b);
-    list.appendChild(d);
+var tips=JSON.parse(localStorage.getItem('btp_v5')||'[]'),isVip=localStorage.getItem('btp_vip')==='1',curCat='1X2 Pro';
+function updVip(){document.getElementById('vipStatus').innerHTML=isVip?'<span class="vip-badge">VIP ACTIF</span>':'';}
+function setNav(id){['nHome','nAll','nVip'].forEach(function(x){document.getElementById(x).className=x===id?'nitem active':'nitem';});}
+function showHome(){document.getElementById('home').style.display='block';document.getElementById('catView').style.display='none';document.getElementById('vipView').style.display='none';setNav('nHome');}
+function showVip(){document.getElementById('home').style.display='none';document.getElementById('catView').style.display='none';document.getElementById('vipView').style.display='block';setNav('nVip');}
+function openCat(c){curCat=c;document.getElementById('home').style.display='none';document.getElementById('vipView').style.display='none';document.getElementById('catView').style.display='block';document.getElementById('catTitle').textContent=c==='ALL'?'📊 Tous les matchs':'📌 '+c;document.getElementById('formBox').style.display=c==='ALL'?'none':'block';setNav(c==='ALL'?'nAll':'nHome');render();}
+function render(){
+  var l=document.getElementById('list');l.innerHTML='';
+  var it=curCat==='ALL'?tips:tips.filter(function(x){return x.cat===curCat;});
+  if(!it.length){l.innerHTML='<p style="color:#94a3b8;font-size:13px">Aucun match ici. Ajoute ton match ci-dessus !</p>';return;}
+  it.forEach(function(m){
+    var d=document.createElement('div');d.className='mcard';
+    d.innerHTML='<small style="color:#94a3b8">'+m.league+' • '+m.cat+'</small>'+(m.type==='VIP'?' <span class="vip-badge">VIP</span>':'')+'<div style="font-weight:bold;font-size:16px;margin-top:4px">'+m.teams+'</div>';
+    var p=document.createElement('div');
+    if(m.type==='VIP'&&!isVip){p.className='locked';p.textContent='🔒 Pronostic VIP — Appuie pour acheter l\'accès';p.onclick=showVip;}
+    else{p.className='mpick';p.textContent='🎯 '+m.pick+' ('+m.conf+')';}
+    d.appendChild(p);
+    var b=document.createElement('button');b.className='del';b.textContent='Supprimer';
+    b.onclick=function(){tips=tips.filter(function(x){return x.id!==m.id;});localStorage.setItem('btp_v5',JSON.stringify(tips));render();};
+    d.appendChild(b);l.appendChild(d);
   });
 }
-
+async function buyPlan(sku,label){
+  if('getDigitalGoodsService' in window){
+    try{
+      var srv=await window.getDigitalGoodsService('https://google.com');
+      var det=await srv.getDetails([sku]);
+      if(det.length){
+        var req=new PaymentRequest([{supportedMethods:'https://google.com:{sku:sku}}]);
+        var res=await req.show();await res.complete('success');
+        isVip=true;localStorage.setItem('btp_vip','1');updVip();alert('🎉 Paiement validé ! Accès VIP activé.');showHome();return;
+      }
