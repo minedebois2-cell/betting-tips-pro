@@ -7,9 +7,10 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
 body{background:#090d16;color:#fff;padding-bottom:75px}
-header{padding:16px;text-align:center;background:#090d16;position:sticky;top:0}
+header{padding:16px;text-align:center;background:#090d16;position:sticky;top:0;z-index:10;border-bottom:1px solid #1e293b}
 header h1{font-size:20px;font-weight:800}
 header p{font-size:12px;color:#94a3b8;margin-top:4px}
+.vip-badge{background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;font-size:11px;font-weight:800;padding:3px 8px;border-radius:10px;margin-left:6px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px}
 .card{border-radius:15px;padding:13px 10px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
 .c1{background:linear-gradient(135deg,#2563eb,#1d4ed8)}
@@ -21,14 +22,19 @@ header p{font-size:12px;color:#94a3b8;margin-top:4px}
 .c7{background:linear-gradient(135deg,#4f46e5,#3730a3)}
 .c8{background:linear-gradient(135deg,#0d9488,#115e59)}
 .c9{background:linear-gradient(135deg,#e11d48,#9f1239)}
+.vip-banner{margin:14px 14px 0;padding:14px;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#b45309);color:#090d16;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:bold}
 .view{display:none;padding:14px}
 .btn{background:#1e293b;color:#38bdf8;border:none;padding:8px 14px;border-radius:8px;font-weight:bold;margin-bottom:12px}
 .box{background:#131b2e;padding:14px;border-radius:12px;border:1px solid #2b3a5c;margin-bottom:14px}
-.box input{width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:1px solid #334155;background:#090d16;color:#fff}
+.box input,.box select{width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:1px solid #334155;background:#090d16;color:#fff}
 .save{width:100%;padding:11px;background:#10b981;color:#064e3b;font-weight:800;border:none;border-radius:8px}
 .mcard{background:#131b2e;border:1px solid #23304d;border-radius:12px;padding:12px;margin-bottom:10px}
 .mpick{background:#10b98120;border:1px solid #10b981;color:#10b981;padding:7px 10px;border-radius:8px;font-weight:bold;margin-top:8px}
+.locked{background:#f59e0b20;border:1px solid #f59e0b;color:#fbbf24;padding:8px 10px;border-radius:8px;font-weight:bold;margin-top:8px;text-align:center;cursor:pointer}
 .del{background:#ef4444;color:#fff;border:none;padding:4px 8px;border-radius:6px;font-size:11px;margin-top:8px}
+.plan-card{background:#131b2e;border:2px solid #334155;border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.plan-best{border-color:#f59e0b;background:#f59e0b15}
+.plan-btn{background:#f59e0b;color:#000;border:none;padding:8px 14px;border-radius:8px;font-weight:800}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#0f1626;border-top:1px solid #1e293b;display:flex;padding:10px 0}
 .nitem{flex:1;text-align:center;font-size:12px;color:#64748b;cursor:pointer}
 .active{color:#10b981;font-weight:bold}
@@ -36,20 +42,26 @@ header p{font-size:12px;color:#94a3b8;margin-top:4px}
 </head>
 <body>
 <header>
-  <h1>⚽ Betting Tips Pro</h1>
-  <p>Appuie sur une catégorie pour ajouter tes matchs</p>
+  <h1>⚽ Betting Tips Pro <span id="vipStatus"></span></h1>
+  <p>Pronostics Gratuits & VIP Exclusifs</p>
 </header>
 
-<div id="home" class="grid">
-  <div class="card c1" data-cat="1X2 Pro"><div>🏆</div><div><b>1X2 Pro</b><br><small>Ouvrir →</small></div></div>
-  <div class="card c2" data-cat="BTTS (GG)"><div>⚽</div><div><b>BTTS (GG)</b><br><small>Ouvrir →</small></div></div>
-  <div class="card c3" data-cat="FT-Draws"><div>⚖️</div><div><b>FT-Draws</b><br><small>Ouvrir →</small></div></div>
-  <div class="card c4" data-cat="HT-FT"><div>⏱️</div><div><b>HT-FT</b><br><small>Ouvrir →</small></div></div>
-  <div class="card c5" data-cat="Over 2.5 / 3.5"><div>📈</div><div><b>Over 2.5 / 3.5</b><br><small>Ouvrir →</small></div></div>
-  <div class="card c6" data-cat="Correct Score"><div>🎯</div><div><b>Correct Score</b><br><small>Ouvrir →</small></div></div>
-  <div class="card c7" data-cat="Double Chance"><div>🛡️</div><div><b>Double Chance</b><br><small>Ouvrir →</small></div></div>
-  <div class="card c8" data-cat="Corners"><div>🚩</div><div><b>Corners</b><br><small>Ouvrir →</small></div></div>
-  <div class="card c9" data-cat="Safe Picks"><div>⚡</div><div><b>Safe Picks</b><br><small>Ouvrir →</small></div></div>
+<div id="home">
+  <div class="vip-banner" id="goVipBanner">
+    <div>👑 Accès VIP Premium<br><small style="font-weight:normal">Débloque les scores exacts & grosses cotes</small></div>
+    <span>Voir →</span>
+  </div>
+  <div class="grid">
+    <div class="card c1" data-cat="1X2 Pro"><div>🏆</div><div><b>1X2 Pro</b><br><small>Ouvrir →</small></div></div>
+    <div class="card c2" data-cat="BTTS (GG)"><div>⚽</div><div><b>BTTS (GG)</b><br><small>Ouvrir →</small></div></div>
+    <div class="card c3" data-cat="FT-Draws"><div>⚖️</div><div><b>FT-Draws</b><br><small>Ouvrir →</small></div></div>
+    <div class="card c4" data-cat="HT-FT"><div>⏱️</div><div><b>HT-FT</b><br><small>Ouvrir →</small></div></div>
+    <div class="card c5" data-cat="Over 2.5 / 3.5"><div>📈</div><div><b>Over 2.5 / 3.5</b><br><small>Ouvrir →</small></div></div>
+    <div class="card c6" data-cat="Correct Score"><div>🎯</div><div><b>Correct Score</b><br><small>Ouvrir →</small></div></div>
+    <div class="card c7" data-cat="Double Chance"><div>🛡️</div><div><b>Double Chance</b><br><small>Ouvrir →</small></div></div>
+    <div class="card c8" data-cat="Corners"><div>🚩</div><div><b>Corners</b><br><small>Ouvrir →</small></div></div>
+    <div class="card c9" data-cat="VIP Exclusif"><div>👑</div><div><b>VIP Exclusif</b><br><small>Ouvrir →</small></div></div>
+  </div>
 </div>
 
 <div id="catView" class="view">
@@ -59,36 +71,86 @@ header p{font-size:12px;color:#94a3b8;margin-top:4px}
     <input id="inLeague" placeholder="Compétition & Heure (ex: Premier League 20:00)">
     <input id="inTeams" placeholder="Match (ex: Arsenal vs Chelsea)">
     <input id="inPick" placeholder="Ton Pronostic (ex: 1, BTTS Oui, Score 2-1)">
-    <input id="inConf" placeholder="Confiance ou Cote (ex: 85% ou @1.80)">
+    <input id="inConf" placeholder="Confiance ou Cote (ex: 85% ou @2.10)">
+    <select id="inType">
+      <option value="FREE">🆓 Match Gratuit (visible par tous)</option>
+      <option value="VIP">👑 Match VIP (réservé aux abonnés)</option>
+    </select>
     <button class="save" id="saveBtn">➕ Ajouter ce match</button>
   </div>
   <div id="list"></div>
 </div>
 
+<div id="vipView" class="view">
+  <button class="btn" id="backVipBtn">← Retour</button>
+  <h2 style="color:#f59e0b;margin-bottom:6px">👑 Devenir Membre VIP</h2>
+  <p style="font-size:13px;color:#94a3b8;margin-bottom:14px">Choisis ton abonnement pour débloquer tous les pronostics VIP :</p>
+
+  <div class="plan-card" data-plan="1 Mois">
+    <div><b>Abonnement 1 Mois</b><br><small style="color:#94a3b8">Accès complet 30 jours</small></div>
+    <button class="plan-btn">5 000 FCFA</button>
+  </div>
+  <div class="plan-card" data-plan="3 Mois">
+    <div><b>Abonnement 3 Mois</b><br><small style="color:#10b981">Économisez 20%</small></div>
+    <button class="plan-btn">12 000 FCFA</button>
+  </div>
+  <div class="plan-card plan-best" data-plan="6 Mois">
+    <div><b>🔥 Abonnement 6 Mois</b><br><small style="color:#f59e0b">Le plus populaire (-33%)</small></div>
+    <button class="plan-btn">20 000 FCFA</button>
+  </div>
+  <div class="plan-card" data-plan="1 An">
+    <div><b>💎 Abonnement 1 An</b><br><small style="color:#38bdf8">Meilleure offre (-45%)</small></div>
+    <button class="plan-btn">32 000 FCFA</button>
+  </div>
+
+  <div class="box" style="margin-top:14px">
+    <small style="color:#94a3b8">Déjà un code d'activation VIP ?</small>
+    <input id="vipCode" placeholder="Entrez votre code (ex: VIP2026)" style="margin-top:6px">
+    <button class="save" id="actCodeBtn">Activer mon accès VIP</button>
+  </div>
+</div>
+
 <div class="nav">
   <div class="nitem active" id="nHome">🏠 Accueil</div>
-  <div class="nitem" id="nAll">📊 Tous les matchs</div>
+  <div class="nitem" id="nAll">📊 Tous</div>
+  <div class="nitem" id="nVip">👑 VIP</div>
 </div>
 
 <script>
-var tips = JSON.parse(localStorage.getItem('btp_v3') || '[]');
+var tips = JSON.parse(localStorage.getItem('btp_v4') || '[]');
+var isVip = localStorage.getItem('btp_is_vip') === 'true';
 var curCat = '1X2 Pro';
 
+function updateVipBadge() {
+  document.getElementById('vipStatus').innerHTML = isVip ? '<span class="vip-badge">VIP ACTIF</span>' : '';
+}
+
 function showHome() {
-  document.getElementById('home').style.display = 'grid';
+  document.getElementById('home').style.display = 'block';
   document.getElementById('catView').style.display = 'none';
-  document.getElementById('nHome').className = 'nitem active';
-  document.getElementById('nAll').className = 'nitem';
+  document.getElementById('vipView').style.display = 'none';
+  setNav('nHome');
+}
+
+function showVip() {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('catView').style.display = 'none';
+  document.getElementById('vipView').style.display = 'block';
+  setNav('nVip');
+}
+
+function setNav(id) {
+  ['nHome','nAll','nVip'].forEach(function(x){ document.getElementById(x).className = x === id ? 'nitem active' : 'nitem'; });
 }
 
 function openCat(cat) {
   curCat = cat;
   document.getElementById('home').style.display = 'none';
+  document.getElementById('vipView').style.display = 'none';
   document.getElementById('catView').style.display = 'block';
   document.getElementById('catTitle').textContent = cat === 'ALL' ? '📊 Tous les matchs' : '📌 ' + cat;
   document.getElementById('formBox').style.display = cat === 'ALL' ? 'none' : 'block';
-  document.getElementById('nHome').className = cat === 'ALL' ? 'nitem' : 'nitem active';
-  document.getElementById('nAll').className = cat === 'ALL' ? 'nitem active' : 'nitem';
+  setNav(cat === 'ALL' ? 'nAll' : 'nHome');
   render();
 }
 
@@ -103,13 +165,26 @@ function render() {
   items.forEach(function(m) {
     var d = document.createElement('div');
     d.className = 'mcard';
-    d.innerHTML = '<small style="color:#94a3b8">' + m.league + ' • ' + m.cat + '</small><div style="font-weight:bold;font-size:16px;margin-top:4px">' + m.teams + '</div><div class="mpick">🎯 ' + m.pick + ' (' + m.conf + ')</div>';
+    var badge = m.type === 'VIP' ? ' <span class="vip-badge">VIP</span>' : '';
+    d.innerHTML = '<small style="color:#94a3b8">' + m.league + ' • ' + m.cat + '</small>' + badge + '<div style="font-weight:bold;font-size:16px;margin-top:4px">' + m.teams + '</div>';
+    
+    var pBox = document.createElement('div');
+    if (m.type === 'VIP' && !isVip) {
+      pBox.className = 'locked';
+      pBox.textContent = '🔒 Pronostic VIP verrouillé — Appuie pour débloquer';
+      pBox.onclick = showVip;
+    } else {
+      pBox.className = 'mpick';
+      pBox.textContent = '🎯 ' + m.pick + ' (' + m.conf + ')';
+    }
+    d.appendChild(pBox);
+
     var b = document.createElement('button');
     b.className = 'del';
     b.textContent = 'Supprimer';
     b.onclick = function() {
       tips = tips.filter(function(x){ return x.id !== m.id; });
-      localStorage.setItem('btp_v3', JSON.stringify(tips));
+      localStorage.setItem('btp_v4', JSON.stringify(tips));
       render();
     };
     d.appendChild(b);
@@ -117,31 +192,3 @@ function render() {
   });
 }
 
-document.querySelectorAll('.card').forEach(function(c) {
-  c.onclick = function() { openCat(c.getAttribute('data-cat')); };
-});
-document.getElementById('backBtn').onclick = showHome;
-document.getElementById('nHome').onclick = showHome;
-document.getElementById('nAll').onclick = function() { openCat('ALL'); };
-document.getElementById('saveBtn').onclick = function() {
-  var t = document.getElementById('inTeams').value.trim();
-  var p = document.getElementById('inPick').value.trim();
-  if (!t || !p) { alert('Remplis le match et le pronostic !'); return; }
-  tips.unshift({
-    id: Date.now(),
-    cat: curCat,
-    league: document.getElementById('inLeague').value.trim() || '⚽ Match du jour',
-    teams: t,
-    pick: p,
-    conf: document.getElementById('inConf').value.trim() || 'Safe'
-  });
-  localStorage.setItem('btp_v3', JSON.stringify(tips));
-  document.getElementById('inLeague').value = '';
-  document.getElementById('inTeams').value = '';
-  document.getElementById('inPick').value = '';
-  document.getElementById('inConf').value = '';
-  render();
-};
-</script>
-</body>
-</html>
